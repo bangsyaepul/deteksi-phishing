@@ -37,15 +37,13 @@ THRESHOLD = 0.50
 st.markdown("""
 <style>
 
-/* =================================
-   BACKGROUND DAN AREA UTAMA
-================================= */
-
+/* BACKGROUND */
 .stApp {
     background-color: #0e1117;
     color: #f1f5f9;
 }
 
+/* AREA UTAMA */
 .block-container {
     max-width: 1100px;
     padding-top: 2.5rem;
@@ -54,10 +52,7 @@ st.markdown("""
     padding-right: 3rem;
 }
 
-/* =================================
-   HEADER
-================================= */
-
+/* HEADER */
 h1 {
     font-size: 2.4rem !important;
     font-weight: 750 !important;
@@ -74,19 +69,12 @@ h1 {
     margin-bottom: 2rem;
 }
 
-/* =================================
-   TAB - SEJAJAR DENGAN INPUT URL
-================================= */
-
+/* TAB */
 .stTabs [data-baseweb="tab-list"] {
     display: flex;
     justify-content: flex-start;
-    gap: 15px;
-
-    max-width: 71.43%;
-    margin-left: auto;
-    margin-right: auto;
-
+    gap: 12px;
+    width: 100%;
     border-bottom: 1px solid #303846;
 }
 
@@ -103,20 +91,19 @@ h1 {
     color: #60a5fa !important;
 }
 
+/* ISI TAB */
 .stTabs [data-baseweb="tab-panel"] {
     padding-top: 2rem;
 }
 
-/* =================================
-   INPUT URL
-================================= */
-
+/* LABEL INPUT */
 .stTextInput label {
     font-size: 1.05rem !important;
     font-weight: 650 !important;
     color: #f1f5f9 !important;
 }
 
+/* INPUT URL */
 .stTextInput input {
     min-height: 52px;
     font-size: 1.05rem !important;
@@ -130,10 +117,7 @@ h1 {
     color: #94a3b8 !important;
 }
 
-/* =================================
-   TOMBOL
-================================= */
-
+/* TOMBOL */
 .stButton > button {
     min-height: 48px;
     padding: 0.5rem 1.5rem;
@@ -148,17 +132,13 @@ h1 {
 .stButton > button:hover {
     background-color: #1d4ed8;
     color: #ffffff !important;
-    border: none;
 }
 
-/* =================================
-   TEKS DAN JUDUL
-================================= */
-
+/* TEKS */
 .stMarkdown p {
     color: #e2e8f0;
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.5;
 }
 
 .stMarkdown h3 {
@@ -167,10 +147,7 @@ h1 {
     font-weight: 700;
 }
 
-/* =================================
-   HASIL PREDIKSI
-================================= */
-
+/* HASIL PREDIKSI */
 [data-testid="stAlert"] {
     border-radius: 10px;
     font-size: 1.05rem;
@@ -181,10 +158,7 @@ h1 {
     margin-bottom: 1.5rem;
 }
 
-/* =================================
-   METRIC PENGUJIAN
-================================= */
-
+/* METRIC */
 [data-testid="stMetric"] {
     background-color: #1c2330;
     padding: 20px;
@@ -203,27 +177,18 @@ h1 {
     font-size: 2rem;
 }
 
-/* =================================
-   TABEL DATA
-================================= */
-
+/* TABEL */
 [data-testid="stDataFrame"] {
     border: 1px solid #303846;
     border-radius: 10px;
 }
 
-/* =================================
-   GARIS PEMISAH
-================================= */
-
+/* GARIS PEMISAH */
 hr {
     border-color: #303846 !important;
 }
 
-/* =================================
-   RESPONSIVE UNTUK HP
-================================= */
-
+/* RESPONSIVE HP */
 @media (max-width: 768px) {
 
     .block-container {
@@ -235,8 +200,7 @@ hr {
     }
 
     .stTabs [data-baseweb="tab-list"] {
-        max-width: 100%;
-        gap: 5px;
+        gap: 3px;
     }
 
     .stTabs [data-baseweb="tab"] {
@@ -267,50 +231,27 @@ st.caption(
 
 
 # =====================================================
-# FUNGSI MENAMPILKAN HASIL PREDIKSI
+# LAYOUT UTAMA DAN TAB
 # =====================================================
 
-def show_result(row):
+# Ketiga bagian menggunakan satu kolom tengah yang sama.
+# Tab dan isi tab otomatis memiliki lebar yang sama.
 
-    p = float(row["proba_phishing"])
+left, center, right = st.columns([1, 5, 1])
 
-    if row["prediksi"] == "PHISHING":
+with center:
 
-        st.error(
-            f"⚠️ **PHISHING** — probabilitas {p:.1%}"
-        )
-
-    else:
-
-        st.success(
-            f"✅ **LEGITIMATE** — probabilitas phishing {p:.1%}"
-        )
-
-    st.progress(
-        min(max(p, 0.0), 1.0)
-    )
+    tab1, tab2 = st.tabs([
+        "Cek satu URL",
+        "Uji dengan URL dataset PhiUSIIL"
+    ])
 
 
-# =====================================================
-# TAB APLIKASI
-# =====================================================
+    # =================================================
+    # TAB 1: CEK SATU URL
+    # =================================================
 
-tab1, tab2 = st.tabs([
-    "Cek satu URL",
-    "Uji dengan URL dataset PhiUSIIL"
-])
-
-
-# =====================================================
-# TAB 1: CEK SATU URL
-# =====================================================
-
-with tab1:
-
-    # Membuat konten tetap berada di tengah
-    left, center, right = st.columns([1, 5, 1])
-
-    with center:
+    with tab1:
 
         url = st.text_input(
             "Masukkan URL yang ada di dataset PhiUSIIL",
@@ -348,74 +289,55 @@ with tab1:
 
             else:
 
-                st.markdown("---")
-
                 # HASIL PREDIKSI
+                st.markdown("---")
                 st.markdown("### Hasil Prediksi")
 
-                show_result(r)
+                show_probability = float(
+                    r["proba_phishing"]
+                )
+
+                if r["prediksi"] == "PHISHING":
+
+                    st.error(
+                        f"⚠️ **PHISHING** — probabilitas "
+                        f"{show_probability:.1%}"
+                    )
+
+                else:
+
+                    st.success(
+                        f"✅ **LEGITIMATE** — probabilitas "
+                        f"phishing {show_probability:.1%}"
+                    )
+
+                st.progress(
+                    min(max(show_probability, 0.0), 1.0)
+                )
 
                 # INFORMASI DAN STATUS KESESUAIAN
                 if bool(r["sesuai"]):
 
-                    status_color = "#20A45A"
-                    status_text = "PREDIKSI SESUAI ✅"
+                    st.markdown(
+                        f"""**Prediksi Aplikasi:** {r['prediksi']}  
+**Label Dataset:** {r['label_dataset']}  
+:green[**PREDIKSI SESUAI ✅**]"""
+                    )
 
                 else:
 
-                    status_color = "#E05252"
-                    status_text = "PREDIKSI TIDAK SESUAI ❌"
-
-                st.markdown(
-                    f"""
-                    <div style="
-                        font-size: 16px;
-                        line-height: 1.5;
-                        margin-top: 12px;
-                    ">
-
-                        <p style="
-                            color: #f1f5f9;
-                            margin: 0 0 5px 0;
-                        ">
-                            <b>Prediksi Aplikasi:</b>
-                            {r['prediksi']}
-                        </p>
-
-                        <p style="
-                            color: #f1f5f9;
-                            margin: 0 0 5px 0;
-                        ">
-                            <b>Label Dataset:</b>
-                            {r['label_dataset']}
-                        </p>
-
-                        <p style="
-                            color: {status_color};
-                            font-size: 16px;
-                            font-weight: 750;
-                            margin: 0;
-                            line-height: 1.5;
-                        ">
-                            {status_text}
-                        </p>
-
-                    </div>
-                    """,
-                    unsafe_allow_html=True
-                )
+                    st.markdown(
+                        f"""**Prediksi Aplikasi:** {r['prediksi']}  
+**Label Dataset:** {r['label_dataset']}  
+:red[**PREDIKSI TIDAK SESUAI ❌**]"""
+                    )
 
 
-# =====================================================
-# TAB 2: UJI DENGAN URL DATASET PHIUSIIL
-# =====================================================
+    # =================================================
+    # TAB 2: UJI DENGAN URL DATASET PHIUSIIL
+    # =================================================
 
-with tab2:
-
-    # Membuat konten tetap berada di tengah
-    left, center, right = st.columns([1, 5, 1])
-
-    with center:
+    with tab2:
 
         st.write(
             "Sampel acak dari **data uji** PhiUSIIL "
@@ -428,7 +350,7 @@ with tab2:
             use_container_width=True
         ):
 
-            # MENGAMBIL 20 URL ACAK DARI DATA UJI
+            # MENGAMBIL 20 URL ACAK
             out = uf.predict_dataset_urls(
                 uf.sample_test_urls(lk, 20),
                 bundle,
@@ -445,7 +367,7 @@ with tab2:
                 f"{int(ok.sum())}/{len(out)} URL"
             )
 
-            # MENYIAPKAN TABEL HASIL
+            # MENYIAPKAN TABEL
             view = out[
                 [
                     "url_dataset",
@@ -460,7 +382,7 @@ with tab2:
                 }
             )
 
-            # TABEL HASIL PEMERIKSAAN
+            # HASIL PEMERIKSAAN
             st.markdown("### Hasil Pemeriksaan")
 
             st.dataframe(
