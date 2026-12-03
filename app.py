@@ -47,14 +47,16 @@ st.markdown("""
 
 /* =================================
    AREA UTAMA
+   LEBAR KONSISTEN DAN DI TENGAH
 ================================= */
 
 .block-container {
-    max-width: 1100px;
-    padding-top: 2.5rem;
-    padding-bottom: 3rem;
-    padding-left: 3rem;
-    padding-right: 3rem;
+    width: 100%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 2.5rem 2rem 3rem 2rem;
+    box-sizing: border-box;
 }
 
 /* =================================
@@ -110,16 +112,10 @@ h1 {
     color: #60a5fa !important;
 }
 
+/* KONTEN TAB */
 .stTabs [data-baseweb="tab-panel"] {
     width: 100%;
     padding-top: 1.5rem;
-    margin-left: auto;
-    margin-right: auto;
-    box-sizing: border-box;
-}
-
-.stTabs [data-baseweb="tab-panel"] > div {
-    width: 100%;
     box-sizing: border-box;
 }
 
@@ -247,6 +243,7 @@ hr {
 @media (max-width: 768px) {
 
     .block-container {
+        max-width: 100%;
         padding: 1.5rem 1rem;
     }
 
@@ -278,173 +275,166 @@ hr {
 
 st.title("🛡️ Detektor URL Phishing")
 
+st.caption(
+    "Website ini hanya memproses URL yang ada di dataset "
+    "PhiUSIIL. Tidak mencakup pemblokiran URL maupun "
+    "deteksi secara realtime."
+)
+
 
 # =====================================================
-# LAYOUT UTAMA
-# DESKRIPSI, TAB, DAN KONTEN DALAM KOLOM YANG SAMA
+# MENU TAB
 # =====================================================
 
-left, center, right = st.columns([1, 5, 1])
+tab1, tab2 = st.tabs([
+    "Cek satu URL",
+    "Uji dengan URL dataset PhiUSIIL"
+])
 
-with center:
 
-    # DESKRIPSI
-    st.caption(
-        "Website ini hanya memproses URL yang ada di dataset "
-        "PhiUSIIL. Tidak mencakup pemblokiran URL maupun "
-        "deteksi secara realtime."
+# =====================================================
+# TAB 1: CEK SATU URL
+# =====================================================
+
+with tab1:
+
+    url = st.text_input(
+        "Masukkan URL yang ada di dataset PhiUSIIL",
+        placeholder="https://www.example.com"
     )
 
-    # MENU TAB
-    tab1, tab2 = st.tabs([
-        "Cek satu URL",
-        "Uji dengan URL dataset PhiUSIIL"
-    ])
+    if st.button(
+        "Periksa",
+        type="primary",
+        use_container_width=True
+    ) and url.strip():
 
+        r = uf.predict_dataset_urls(
+            [url],
+            bundle,
+            lk,
+            THRESHOLD
+        ).iloc[0]
 
-    # =================================================
-    # TAB 1: CEK SATU URL
-    # =================================================
+        if not r["ditemukan"]:
 
-    with tab1:
+            st.error(
+                "URL tidak ditemukan di dataset PhiUSIIL, "
+                "sehingga tidak diproses."
+            )
 
-        url = st.text_input(
-            "Masukkan URL yang ada di dataset PhiUSIIL",
-            placeholder="https://www.example.com"
-        )
+            sug = uf.suggest_urls(url, lk, 5)
 
-        if st.button(
-            "Periksa",
-            type="primary",
-            use_container_width=True
-        ) and url.strip():
+            if sug:
 
-            r = uf.predict_dataset_urls(
-                [url],
-                bundle,
-                lk,
-                THRESHOLD
-            ).iloc[0]
+                st.write("URL dataset yang mirip:")
 
-            if not r["ditemukan"]:
+                for s in sug:
+                    st.code(s, language=None)
+
+        else:
+
+            # HASIL PREDIKSI
+            st.markdown("### Hasil Prediksi")
+
+            probability = float(
+                r["proba_phishing"]
+            )
+
+            if r["prediksi"] == "PHISHING":
 
                 st.error(
-                    "URL tidak ditemukan di dataset PhiUSIIL, "
-                    "sehingga tidak diproses."
+                    f"⚠️ **PHISHING** — probabilitas "
+                    f"{probability:.1%}"
                 )
-
-                sug = uf.suggest_urls(url, lk, 5)
-
-                if sug:
-
-                    st.write("URL dataset yang mirip:")
-
-                    for s in sug:
-                        st.code(s, language=None)
 
             else:
 
-                # HASIL PREDIKSI
-                st.markdown("### Hasil Prediksi")
-
-                probability = float(
-                    r["proba_phishing"]
+                st.success(
+                    f"✅ **LEGITIMATE** — probabilitas "
+                    f"phishing {probability:.1%}"
                 )
 
-                if r["prediksi"] == "PHISHING":
+            # PROGRESS BAR
+            st.progress(
+                min(max(probability, 0.0), 1.0)
+            )
 
-                    st.error(
-                        f"⚠️ **PHISHING** — probabilitas "
-                        f"{probability:.1%}"
-                    )
+            # STATUS KESESUAIAN
+            if bool(r["sesuai"]):
 
-                else:
+                status = ":green[**PREDIKSI SESUAI ✅**]"
 
-                    st.success(
-                        f"✅ **LEGITIMATE** — probabilitas "
-                        f"phishing {probability:.1%}"
-                    )
+            else:
 
-                # PROGRESS BAR
-                st.progress(
-                    min(max(probability, 0.0), 1.0)
-                )
+                status = ":red[**PREDIKSI TIDAK SESUAI ❌**]"
 
-                # STATUS KESESUAIAN
-                if bool(r["sesuai"]):
+            # INFORMASI HASIL PREDIKSI
+            st.markdown(
+                f"""
+                **Prediksi Aplikasi:** {r['prediksi']}
 
-                    status = ":green[**PREDIKSI SESUAI ✅**]"
+                **Label Dataset:** {r['label_dataset']}
 
-                else:
-
-                    status = ":red[**PREDIKSI TIDAK SESUAI ❌**]"
-
-                # INFORMASI HASIL PREDIKSI
-                st.markdown(
-                    f"""
-                    **Prediksi Aplikasi:** {r['prediksi']}
-
-                    **Label Dataset:** {r['label_dataset']}
-
-                    {status}
-                    """
-                )
+                {status}
+                """
+            )
 
 
-    # =================================================
-    # TAB 2: UJI DENGAN URL DATASET PHIUSIIL
-    # =================================================
+# =====================================================
+# TAB 2: UJI DENGAN URL DATASET PHIUSIIL
+# =====================================================
 
-    with tab2:
+with tab2:
 
-        st.write(
-            "Sampel acak dari **data uji** PhiUSIIL."
-            
+    st.write(
+        "Sampel acak dari **data uji** PhiUSIIL "
+        "(tidak dipakai saat melatih model)."
+    )
+
+    if st.button(
+        "🎲 Uji 20 Sampel Acak",
+        type="primary",
+        use_container_width=True
+    ):
+
+        # MENGAMBIL 20 URL ACAK
+        out = uf.predict_dataset_urls(
+            uf.sample_test_urls(lk, 20),
+            bundle,
+            lk,
+            THRESHOLD
         )
 
-        if st.button(
-            "Uji 20 Sampel Acak",
-            type="primary",
-            use_container_width=True
-        ):
+        # MENGHITUNG KESESUAIAN PREDIKSI
+        ok = out["sesuai"].astype(bool)
 
-            # MENGAMBIL 20 URL ACAK
-            out = uf.predict_dataset_urls(
-                uf.sample_test_urls(lk, 20),
-                bundle,
-                lk,
-                THRESHOLD
-            )
+        st.metric(
+            "Kesesuaian prediksi dengan label dataset",
+            f"{ok.mean():.2%}",
+            f"{int(ok.sum())}/{len(out)} URL"
+        )
 
-            # MENGHITUNG KESESUAIAN PREDIKSI
-            ok = out["sesuai"].astype(bool)
+        # MENYIAPKAN TABEL
+        view = out[
+            [
+                "url_dataset",
+                "proba_phishing",
+                "prediksi",
+                "label_dataset",
+                "sesuai"
+            ]
+        ].rename(
+            columns={
+                "url_dataset": "url"
+            }
+        )
 
-            st.metric(
-                "Kesesuaian prediksi dengan label dataset",
-                f"{ok.mean():.2%}",
-                f"{int(ok.sum())}/{len(out)} URL"
-            )
+        # HASIL PEMERIKSAAN
+        st.markdown("### Hasil Pemeriksaan")
 
-            # MENYIAPKAN TABEL
-            view = out[
-                [
-                    "url_dataset",
-                    "proba_phishing",
-                    "prediksi",
-                    "label_dataset",
-                    "sesuai"
-                ]
-            ].rename(
-                columns={
-                    "url_dataset": "url"
-                }
-            )
-
-            # HASIL PEMERIKSAAN
-            st.markdown("### Hasil Pemeriksaan")
-
-            st.dataframe(
-                view,
-                use_container_width=True,
-                hide_index=True
-            )
+        st.dataframe(
+            view,
+            use_container_width=True,
+            hide_index=True
+        )
