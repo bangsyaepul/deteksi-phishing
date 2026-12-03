@@ -398,12 +398,12 @@ with center:
     with tab2:
 
         st.write(
-            "Sampel acak dari **data uji** PhiUSIIL "
-            "(tidak dipakai saat melatih model)."
+            "Sampel acak dari **data uji** PhiUSIIL."
+            
         )
 
         if st.button(
-            "🎲 Uji 20 Sampel Acak",
+            "Uji 20 Sampel Acak",
             type="primary",
             use_container_width=True
         ):
