@@ -36,61 +36,42 @@ THRESHOLD = 0.50
 st.markdown("""
 <style>
 
-/* =====================================
+/* =================================
    BACKGROUND
-===================================== */
+================================= */
 
 .stApp {
     background-color: #0e1117;
     color: #f1f5f9;
 }
 
-/* =====================================
+/* =================================
    AREA UTAMA
-===================================== */
+================================= */
 
-[data-testid="stMainBlockContainer"] {
-    max-width: 100% !important;
-    width: 100% !important;
-    padding: 2.5rem 1.5rem 3rem 1.5rem !important;
-    box-sizing: border-box !important;
+.block-container {
+    max-width: 1100px;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
 }
 
-/* =====================================
+/* =================================
    HEADER
-===================================== */
+================================= */
 
 h1 {
     font-size: 2.4rem !important;
     font-weight: 750 !important;
     text-align: center;
     color: #f8fafc !important;
-    margin-bottom: 1rem !important;
+    margin-bottom: 0.5rem !important;
 }
 
-/* =====================================
-   PEMBUNGKUS SELURUH KONTEN
-===================================== */
-
-[class*="st-key-content_wrapper"] {
-    display: block !important;
-    width: 100% !important;
-    max-width: 900px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
-}
-
-/* Semua elemen dalam pembungkus */
-[class*="st-key-content_wrapper"] > div {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-}
-
-/* =====================================
+/* =================================
    DESKRIPSI
-===================================== */
+================================= */
 
 .stApp [data-testid="stCaptionContainer"] {
     text-align: left !important;
@@ -100,23 +81,23 @@ h1 {
     margin-bottom: 1.5rem;
 }
 
-/* =====================================
+/* =================================
    TAB
-===================================== */
+================================= */
 
-[class*="st-key-content_wrapper"] .stTabs {
-    width: 100% !important;
+.stTabs {
+    width: 100%;
 }
 
-[class*="st-key-content_wrapper"] .stTabs [data-baseweb="tab-list"] {
+.stTabs [data-baseweb="tab-list"] {
     display: flex;
     justify-content: flex-start;
     gap: 12px;
-    width: 100% !important;
+    width: 100%;
     border-bottom: 1px solid #303846;
 }
 
-[class*="st-key-content_wrapper"] .stTabs [data-baseweb="tab"] {
+.stTabs [data-baseweb="tab"] {
     height: 55px;
     padding: 0 15px;
     font-size: 1.05rem;
@@ -125,28 +106,26 @@ h1 {
     white-space: nowrap;
 }
 
-[class*="st-key-content_wrapper"] .stTabs [aria-selected="true"] {
+.stTabs [aria-selected="true"] {
     color: #60a5fa !important;
 }
 
-/* KONTEN TAB */
-[class*="st-key-content_wrapper"] .stTabs [data-baseweb="tab-panel"] {
-    width: 100% !important;
-    max-width: 100% !important;
+.stTabs [data-baseweb="tab-panel"] {
+    width: 100%;
     padding-top: 1.5rem;
-    box-sizing: border-box !important;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
 }
 
-/* ISI TAB */
-[class*="st-key-content_wrapper"] .stTabs [data-baseweb="tab-panel"] > div {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
+.stTabs [data-baseweb="tab-panel"] > div {
+    width: 100%;
+    box-sizing: border-box;
 }
 
-/* =====================================
+/* =================================
    LABEL INPUT
-===================================== */
+================================= */
 
 .stTextInput label {
     font-size: 1.05rem !important;
@@ -154,9 +133,9 @@ h1 {
     color: #f1f5f9 !important;
 }
 
-/* =====================================
+/* =================================
    INPUT URL
-===================================== */
+================================= */
 
 .stTextInput input {
     min-height: 52px;
@@ -171,9 +150,9 @@ h1 {
     color: #94a3b8 !important;
 }
 
-/* =====================================
+/* =================================
    TOMBOL
-===================================== */
+================================= */
 
 .stButton > button {
     min-height: 48px;
@@ -191,9 +170,9 @@ h1 {
     color: #ffffff !important;
 }
 
-/* =====================================
+/* =================================
    TEKS DAN JUDUL
-===================================== */
+================================= */
 
 .stMarkdown p {
     color: #e2e8f0;
@@ -208,9 +187,9 @@ h1 {
     font-weight: 700;
 }
 
-/* =====================================
+/* =================================
    HASIL PREDIKSI
-===================================== */
+================================= */
 
 [data-testid="stAlert"] {
     border-radius: 10px;
@@ -222,9 +201,9 @@ h1 {
     margin-bottom: 1.5rem;
 }
 
-/* =====================================
+/* =================================
    METRIC
-===================================== */
+================================= */
 
 [data-testid="stMetric"] {
     background-color: #1c2330;
@@ -244,47 +223,42 @@ h1 {
     font-size: 2rem;
 }
 
-/* =====================================
+/* =================================
    TABEL
-===================================== */
+================================= */
 
 [data-testid="stDataFrame"] {
-    width: 100%;
     border: 1px solid #303846;
     border-radius: 10px;
 }
 
-/* =====================================
+/* =================================
    GARIS PEMISAH
-===================================== */
+================================= */
 
 hr {
     border-color: #303846 !important;
 }
 
-/* =====================================
-   RESPONSIVE HP
-===================================== */
+/* =================================
+   RESPONSIVE UNTUK HP
+================================= */
 
 @media (max-width: 768px) {
 
-    [data-testid="stMainBlockContainer"] {
-        padding: 1.5rem 1rem !important;
-    }
-
-    [class*="st-key-content_wrapper"] {
-        max-width: 100% !important;
+    .block-container {
+        padding: 1.5rem 1rem;
     }
 
     h1 {
         font-size: 1.8rem !important;
     }
 
-    [class*="st-key-content_wrapper"] .stTabs [data-baseweb="tab-list"] {
+    .stTabs [data-baseweb="tab-list"] {
         gap: 3px;
     }
 
-    [class*="st-key-content_wrapper"] .stTabs [data-baseweb="tab"] {
+    .stTabs [data-baseweb="tab"] {
         padding: 0 8px;
         font-size: 0.85rem;
     }
@@ -306,11 +280,13 @@ st.title("🛡️ Detektor URL Phishing")
 
 
 # =====================================================
-# PEMBUNGKUS UTAMA
-# SELURUH KONTEN MENGGUNAKAN LEBAR YANG SAMA
+# LAYOUT UTAMA
+# DESKRIPSI, TAB, DAN KONTEN DALAM KOLOM YANG SAMA
 # =====================================================
 
-with st.container(key="content_wrapper"):
+left, center, right = st.columns([1, 5, 1])
+
+with center:
 
     # DESKRIPSI
     st.caption(
@@ -422,12 +398,11 @@ with st.container(key="content_wrapper"):
     with tab2:
 
         st.write(
-            "Sampel acak dari **data uji** PhiUSIIL "
-            "(tidak dipakai saat melatih model)."
+            "Sampel acak dari **data uji** PhiUSIIL."
         )
 
         if st.button(
-            "🎲 Uji 20 Sampel Acak",
+            "Uji 20 Sampel Acak",
             type="primary",
             use_container_width=True
         ):
