@@ -36,13 +36,19 @@ THRESHOLD = 0.50
 st.markdown("""
 <style>
 
-/* BACKGROUND */
+/* =================================
+   BACKGROUND
+================================= */
+
 .stApp {
     background-color: #0e1117;
     color: #f1f5f9;
 }
 
-/* AREA UTAMA */
+/* =================================
+   AREA UTAMA
+================================= */
+
 .block-container {
     max-width: 1100px;
     padding-top: 2.5rem;
@@ -51,7 +57,10 @@ st.markdown("""
     padding-right: 3rem;
 }
 
-/* HEADER */
+/* =================================
+   HEADER
+================================= */
+
 h1 {
     font-size: 2.4rem !important;
     font-weight: 750 !important;
@@ -60,7 +69,10 @@ h1 {
     margin-bottom: 0.5rem !important;
 }
 
-/* DESKRIPSI */
+/* =================================
+   DESKRIPSI
+================================= */
+
 .stApp [data-testid="stCaptionContainer"] {
     text-align: left !important;
     font-size: 1rem;
@@ -69,7 +81,14 @@ h1 {
     margin-bottom: 1.5rem;
 }
 
-/* TAB */
+/* =================================
+   TAB
+================================= */
+
+.stTabs {
+    width: 100%;
+}
+
 .stTabs [data-baseweb="tab-list"] {
     display: flex;
     justify-content: flex-start;
@@ -92,17 +111,32 @@ h1 {
 }
 
 .stTabs [data-baseweb="tab-panel"] {
+    width: 100%;
     padding-top: 1.5rem;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
 }
 
-/* LABEL INPUT */
+.stTabs [data-baseweb="tab-panel"] > div {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* =================================
+   LABEL INPUT
+================================= */
+
 .stTextInput label {
     font-size: 1.05rem !important;
     font-weight: 650 !important;
     color: #f1f5f9 !important;
 }
 
-/* INPUT URL */
+/* =================================
+   INPUT URL
+================================= */
+
 .stTextInput input {
     min-height: 52px;
     font-size: 1.05rem !important;
@@ -116,7 +150,10 @@ h1 {
     color: #94a3b8 !important;
 }
 
-/* TOMBOL */
+/* =================================
+   TOMBOL
+================================= */
+
 .stButton > button {
     min-height: 48px;
     padding: 0.5rem 1.5rem;
@@ -133,15 +170,14 @@ h1 {
     color: #ffffff !important;
 }
 
-/* TEKS */
+/* =================================
+   TEKS DAN JUDUL
+================================= */
+
 .stMarkdown p {
     color: #e2e8f0;
     font-size: 1rem;
     line-height: 1.5;
-}
-
-/* SPASI ANTAR KETERANGAN HASIL */
-.stMarkdown p {
     margin-bottom: 0.85rem;
 }
 
@@ -151,7 +187,10 @@ h1 {
     font-weight: 700;
 }
 
-/* HASIL PREDIKSI */
+/* =================================
+   HASIL PREDIKSI
+================================= */
+
 [data-testid="stAlert"] {
     border-radius: 10px;
     font-size: 1.05rem;
@@ -162,7 +201,10 @@ h1 {
     margin-bottom: 1.5rem;
 }
 
-/* METRIC */
+/* =================================
+   METRIC
+================================= */
+
 [data-testid="stMetric"] {
     background-color: #1c2330;
     padding: 20px;
@@ -181,18 +223,27 @@ h1 {
     font-size: 2rem;
 }
 
-/* TABEL */
+/* =================================
+   TABEL
+================================= */
+
 [data-testid="stDataFrame"] {
     border: 1px solid #303846;
     border-radius: 10px;
 }
 
-/* GARIS PEMISAH */
+/* =================================
+   GARIS PEMISAH
+================================= */
+
 hr {
     border-color: #303846 !important;
 }
 
-/* RESPONSIVE HP */
+/* =================================
+   RESPONSIVE UNTUK HP
+================================= */
+
 @media (max-width: 768px) {
 
     .block-container {
@@ -230,7 +281,7 @@ st.title("🛡️ Detektor URL Phishing")
 
 # =====================================================
 # LAYOUT UTAMA
-# DESKRIPSI, TAB, DAN INPUT DALAM KOLOM YANG SAMA
+# DESKRIPSI, TAB, DAN KONTEN DALAM KOLOM YANG SAMA
 # =====================================================
 
 left, center, right = st.columns([1, 5, 1])
@@ -294,8 +345,6 @@ with center:
             else:
 
                 # HASIL PREDIKSI
-                # TANPA GARIS PEMISAH
-
                 st.markdown("### Hasil Prediksi")
 
                 probability = float(
@@ -316,11 +365,12 @@ with center:
                         f"phishing {probability:.1%}"
                     )
 
+                # PROGRESS BAR
                 st.progress(
                     min(max(probability, 0.0), 1.0)
                 )
 
-                # INFORMASI PREDIKSI DAN LABEL DATASET
+                # STATUS KESESUAIAN
                 if bool(r["sesuai"]):
 
                     status = ":green[**PREDIKSI SESUAI ✅**]"
@@ -329,7 +379,7 @@ with center:
 
                     status = ":red[**PREDIKSI TIDAK SESUAI ❌**]"
 
-                # JARAK ANTAR KETERANGAN DIBUAT KONSISTEN
+                # INFORMASI HASIL PREDIKSI
                 st.markdown(
                     f"""
                     **Prediksi Aplikasi:** {r['prediksi']}
