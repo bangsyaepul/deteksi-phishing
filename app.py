@@ -75,29 +75,34 @@ h1 {
 }
 
 /* =================================
-   TAB
+   TAB - SEJAJAR DENGAN INPUT URL
 ================================= */
 
 .stTabs [data-baseweb="tab-list"] {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 15px;
+
+    max-width: 71.43%;
+    margin-left: auto;
+    margin-right: auto;
+
     border-bottom: 1px solid #303846;
 }
 
 .stTabs [data-baseweb="tab"] {
     height: 55px;
-    padding: 0 28px;
+    padding: 0 15px;
     font-size: 1.05rem;
     font-weight: 650;
     color: #cbd5e1;
+    white-space: nowrap;
 }
 
 .stTabs [aria-selected="true"] {
     color: #60a5fa !important;
 }
 
-/* Area isi tab */
 .stTabs [data-baseweb="tab-panel"] {
     padding-top: 2rem;
 }
@@ -229,13 +234,14 @@ hr {
         font-size: 1.8rem !important;
     }
 
-    .stTabs [data-baseweb="tab"] {
-        padding: 0 12px;
-        font-size: 0.85rem;
+    .stTabs [data-baseweb="tab-list"] {
+        max-width: 100%;
+        gap: 5px;
     }
 
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 5px;
+    .stTabs [data-baseweb="tab"] {
+        padding: 0 8px;
+        font-size: 0.85rem;
     }
 
     .stMarkdown p {
@@ -301,7 +307,7 @@ tab1, tab2 = st.tabs([
 
 with tab1:
 
-    # Konten berada di tengah
+    # Membuat konten tetap berada di tengah
     left, center, right = st.columns([1, 5, 1])
 
     with center:
@@ -349,16 +355,7 @@ with tab1:
 
                 show_result(r)
 
-                # INFORMASI PREDIKSI DAN LABEL DATASET
-                st.markdown(
-                    f"**Prediksi Aplikasi:** {r['prediksi']}"
-                )
-
-                st.markdown(
-                    f"**Label Dataset:** {r['label_dataset']}"
-                )
-
-                # STATUS KESESUAIAN
+                # INFORMASI DAN STATUS KESESUAIAN
                 if bool(r["sesuai"]):
 
                     status_color = "#20A45A"
@@ -371,14 +368,39 @@ with tab1:
 
                 st.markdown(
                     f"""
-                    <p style="
-                        color: {status_color};
-                        font-size: 18px;
-                        font-weight: 750;
-                        margin-top: 18px;
+                    <div style="
+                        font-size: 16px;
+                        line-height: 1.5;
+                        margin-top: 12px;
                     ">
-                        {status_text}
-                    </p>
+
+                        <p style="
+                            color: #f1f5f9;
+                            margin: 0 0 5px 0;
+                        ">
+                            <b>Prediksi Aplikasi:</b>
+                            {r['prediksi']}
+                        </p>
+
+                        <p style="
+                            color: #f1f5f9;
+                            margin: 0 0 5px 0;
+                        ">
+                            <b>Label Dataset:</b>
+                            {r['label_dataset']}
+                        </p>
+
+                        <p style="
+                            color: {status_color};
+                            font-size: 16px;
+                            font-weight: 750;
+                            margin: 0;
+                            line-height: 1.5;
+                        ">
+                            {status_text}
+                        </p>
+
+                    </div>
                     """,
                     unsafe_allow_html=True
                 )
@@ -390,7 +412,7 @@ with tab1:
 
 with tab2:
 
-    # Konten berada di tengah
+    # Membuat konten tetap berada di tengah
     left, center, right = st.columns([1, 5, 1])
 
     with center:
