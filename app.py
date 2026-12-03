@@ -1,5 +1,4 @@
 
-import pandas as pd
 import streamlit as st
 import url_features as uf
 
@@ -24,8 +23,8 @@ def get_lookup():
     return uf.load_lookup("url_lookup.joblib")
 
 
-bundle, lk = get_bundle(), get_lookup()
-m = bundle["metrics"]
+bundle = get_bundle()
+lk = get_lookup()
 
 THRESHOLD = 0.50
 
@@ -61,12 +60,13 @@ h1 {
     margin-bottom: 0.5rem !important;
 }
 
+/* DESKRIPSI */
 .stApp [data-testid="stCaptionContainer"] {
-    text-align: center;
+    text-align: left !important;
     font-size: 1rem;
     line-height: 1.7;
     color: #aab4c3 !important;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
 }
 
 /* TAB */
@@ -91,9 +91,8 @@ h1 {
     color: #60a5fa !important;
 }
 
-/* ISI TAB */
 .stTabs [data-baseweb="tab-panel"] {
-    padding-top: 2rem;
+    padding-top: 1.5rem;
 }
 
 /* LABEL INPUT */
@@ -139,6 +138,11 @@ h1 {
     color: #e2e8f0;
     font-size: 1rem;
     line-height: 1.5;
+}
+
+/* SPASI ANTAR KETERANGAN HASIL */
+.stMarkdown p {
+    margin-bottom: 0.85rem;
 }
 
 .stMarkdown h3 {
@@ -223,24 +227,24 @@ hr {
 
 st.title("🛡️ Detektor URL Phishing")
 
-st.caption(
-    "Website ini hanya memproses URL yang ada di dataset "
-    "PhiUSIIL. Tidak mencakup pemblokiran URL maupun "
-    "deteksi secara realtime."
-)
-
 
 # =====================================================
-# LAYOUT UTAMA DAN TAB
+# LAYOUT UTAMA
+# DESKRIPSI, TAB, DAN INPUT DALAM KOLOM YANG SAMA
 # =====================================================
-
-# Ketiga bagian menggunakan satu kolom tengah yang sama.
-# Tab dan isi tab otomatis memiliki lebar yang sama.
 
 left, center, right = st.columns([1, 5, 1])
 
 with center:
 
+    # DESKRIPSI
+    st.caption(
+        "Website ini hanya memproses URL yang ada di dataset "
+        "PhiUSIIL. Tidak mencakup pemblokiran URL maupun "
+        "deteksi secara realtime."
+    )
+
+    # MENU TAB
     tab1, tab2 = st.tabs([
         "Cek satu URL",
         "Uji dengan URL dataset PhiUSIIL"
@@ -290,10 +294,11 @@ with center:
             else:
 
                 # HASIL PREDIKSI
-                st.markdown("---")
+                # TANPA GARIS PEMISAH
+
                 st.markdown("### Hasil Prediksi")
 
-                show_probability = float(
+                probability = float(
                     r["proba_phishing"]
                 )
 
@@ -301,36 +306,39 @@ with center:
 
                     st.error(
                         f"⚠️ **PHISHING** — probabilitas "
-                        f"{show_probability:.1%}"
+                        f"{probability:.1%}"
                     )
 
                 else:
 
                     st.success(
                         f"✅ **LEGITIMATE** — probabilitas "
-                        f"phishing {show_probability:.1%}"
+                        f"phishing {probability:.1%}"
                     )
 
                 st.progress(
-                    min(max(show_probability, 0.0), 1.0)
+                    min(max(probability, 0.0), 1.0)
                 )
 
-                # INFORMASI DAN STATUS KESESUAIAN
+                # INFORMASI PREDIKSI DAN LABEL DATASET
                 if bool(r["sesuai"]):
 
-                    st.markdown(
-                        f"""**Prediksi Aplikasi:** {r['prediksi']}  
-**Label Dataset:** {r['label_dataset']}  
-:green[**PREDIKSI SESUAI ✅**]"""
-                    )
+                    status = ":green[**PREDIKSI SESUAI ✅**]"
 
                 else:
 
-                    st.markdown(
-                        f"""**Prediksi Aplikasi:** {r['prediksi']}  
-**Label Dataset:** {r['label_dataset']}  
-:red[**PREDIKSI TIDAK SESUAI ❌**]"""
-                    )
+                    status = ":red[**PREDIKSI TIDAK SESUAI ❌**]"
+
+                # JARAK ANTAR KETERANGAN DIBUAT KONSISTEN
+                st.markdown(
+                    f"""
+                    **Prediksi Aplikasi:** {r['prediksi']}
+
+                    **Label Dataset:** {r['label_dataset']}
+
+                    {status}
+                    """
+                )
 
 
     # =================================================
