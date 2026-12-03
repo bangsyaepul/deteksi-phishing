@@ -31,15 +31,19 @@ THRESHOLD = 0.50
 
 
 # =====================================================
-# CSS: TAMPILAN WEBSITE
+# CSS: DARK MODE DAN RESPONSIVE DESIGN
 # =====================================================
 
 st.markdown("""
 <style>
 
-/* Background dan area utama */
+/* =================================
+   BACKGROUND DAN AREA UTAMA
+================================= */
+
 .stApp {
-    background-color: #f7f9fc;
+    background-color: #0e1117;
+    color: #f1f5f9;
 }
 
 .block-container {
@@ -50,11 +54,15 @@ st.markdown("""
     padding-right: 3rem;
 }
 
-/* Header */
+/* =================================
+   HEADER
+================================= */
+
 h1 {
     font-size: 2.4rem !important;
     font-weight: 750 !important;
     text-align: center;
+    color: #f8fafc !important;
     margin-bottom: 0.5rem !important;
 }
 
@@ -62,15 +70,19 @@ h1 {
     text-align: center;
     font-size: 1rem;
     line-height: 1.7;
+    color: #aab4c3 !important;
     margin-bottom: 2rem;
 }
 
-/* Tab */
+/* =================================
+   TAB
+================================= */
+
 .stTabs [data-baseweb="tab-list"] {
     display: flex;
     justify-content: center;
     gap: 15px;
-    border-bottom: 1px solid #dce2ea;
+    border-bottom: 1px solid #303846;
 }
 
 .stTabs [data-baseweb="tab"] {
@@ -78,70 +90,135 @@ h1 {
     padding: 0 28px;
     font-size: 1.05rem;
     font-weight: 650;
+    color: #cbd5e1;
 }
 
+.stTabs [aria-selected="true"] {
+    color: #60a5fa !important;
+}
+
+/* Area isi tab */
 .stTabs [data-baseweb="tab-panel"] {
     padding-top: 2rem;
 }
 
-/* Label input */
+/* =================================
+   INPUT URL
+================================= */
+
 .stTextInput label {
     font-size: 1.05rem !important;
     font-weight: 650 !important;
+    color: #f1f5f9 !important;
 }
 
-/* Input URL */
 .stTextInput input {
     min-height: 52px;
     font-size: 1.05rem !important;
+    background-color: #1c2330 !important;
+    color: #ffffff !important;
+    border: 1px solid #475569 !important;
     border-radius: 9px;
 }
 
-/* Tombol */
+.stTextInput input::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* =================================
+   TOMBOL
+================================= */
+
 .stButton > button {
     min-height: 48px;
     padding: 0.5rem 1.5rem;
     font-size: 1.02rem !important;
     font-weight: 650;
     border-radius: 9px;
+    background-color: #2563eb;
+    color: #ffffff !important;
+    border: none;
 }
 
-/* Teks biasa */
+.stButton > button:hover {
+    background-color: #1d4ed8;
+    color: #ffffff !important;
+    border: none;
+}
+
+/* =================================
+   TEKS DAN JUDUL
+================================= */
+
 .stMarkdown p {
+    color: #e2e8f0;
     font-size: 1rem;
     line-height: 1.7;
 }
 
-/* Hasil prediksi */
-[data-testid="stAlert"] {
-    font-size: 1.05rem;
-    border-radius: 10px;
+.stMarkdown h3 {
+    color: #f8fafc !important;
+    font-size: 1.35rem !important;
+    font-weight: 700;
 }
 
-/* Progress bar */
+/* =================================
+   HASIL PREDIKSI
+================================= */
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+    font-size: 1.05rem;
+}
+
 .stProgress {
     margin-top: 0.5rem;
     margin-bottom: 1.5rem;
 }
 
-/* Metric */
+/* =================================
+   METRIC PENGUJIAN
+================================= */
+
 [data-testid="stMetric"] {
-    background: white;
+    background-color: #1c2330;
     padding: 20px;
     border-radius: 12px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #303846;
     margin: 1rem 0 1.5rem 0;
 }
 
 [data-testid="stMetricLabel"] {
+    color: #cbd5e1 !important;
     font-size: 1rem;
 }
 
 [data-testid="stMetricValue"] {
+    color: #ffffff !important;
     font-size: 2rem;
 }
 
-/* Responsif untuk HP */
+/* =================================
+   TABEL DATA
+================================= */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid #303846;
+    border-radius: 10px;
+}
+
+/* =================================
+   GARIS PEMISAH
+================================= */
+
+hr {
+    border-color: #303846 !important;
+}
+
+/* =================================
+   RESPONSIVE UNTUK HP
+================================= */
+
 @media (max-width: 768px) {
 
     .block-container {
@@ -159,6 +236,10 @@ h1 {
 
     .stTabs [data-baseweb="tab-list"] {
         gap: 5px;
+    }
+
+    .stMarkdown p {
+        font-size: 0.95rem;
     }
 }
 
@@ -220,7 +301,7 @@ tab1, tab2 = st.tabs([
 
 with tab1:
 
-    # Membuat area konten tetap di tengah
+    # Konten berada di tengah
     left, center, right = st.columns([1, 5, 1])
 
     with center:
@@ -309,7 +390,7 @@ with tab1:
 
 with tab2:
 
-    # Membuat area konten tetap di tengah
+    # Konten berada di tengah
     left, center, right = st.columns([1, 5, 1])
 
     with center:
